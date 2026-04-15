@@ -1,0 +1,14 @@
+---
+- name: Final Submission Task
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ensure Git is installed
+      package:
+        name: git
+        state: present
+
+    - name: Create a welcome file
+      copy:
+        content: "This server was configured by Adaeze using Ansible.\n"
+        dest: /home/{{ ansible_user | default('ec2-user') }}/welcome.txt
